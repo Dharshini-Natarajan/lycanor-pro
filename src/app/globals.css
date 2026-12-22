@@ -1,26 +1,199 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core LYCANOR Black-and-White Monochrome Palette */
+  --ly-indigo: #09090B;
+  --ly-coral: #71717A;
+  --ly-aqua: #71717A;
+  --ly-yellow: #A1A1AA;
+  --ly-bg: #FFFFFF;
+  --ly-surface: #FFFFFF;
+  --ly-surface-soft: #F4F4F5;
+  --ly-off-white: #FAFAFA;
+  --ly-text: #18181B;
+  --ly-text-muted: #71717A;
+  --ly-border: #E4E4E7;
+
+  /* Backwards-compatible semantic aliases */
+  --ly-forest: #09090B;
+  --ly-olive: #18181B;
+  --ly-cream: #FAFAFA;
+  --ly-sage: #F4F4F5;
+  --ly-terracotta: #71717A;
+  --ly-white: #FFFFFF;
+  --ly-dark: #09090B;
+  --ly-grey: #71717A;
+}
+
+:root[data-theme="dark"] {
+  --ly-indigo: #FAFAFA;
+  --ly-coral: #A1A1AA;
+  --ly-aqua: #A1A1AA;
+  --ly-yellow: #A1A1AA;
+  --ly-bg: #09090B;
+  --ly-surface: #18181B;
+  --ly-surface-soft: #27272A;
+  --ly-off-white: #121215;
+  --ly-text: #F4F4F5;
+  --ly-text-muted: #A1A1AA;
+  --ly-border: #27272A;
+
+  --ly-forest: #FAFAFA;
+  --ly-olive: #E4E4E7;
+  --ly-cream: #121215;
+  --ly-sage: #27272A;
+  --ly-terracotta: #A1A1AA;
+  --ly-white: #18181B;
+  --ly-dark: #FFFFFF;
+  --ly-grey: #A1A1AA;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-indigo-brand: var(--ly-indigo);
+  --color-coral: var(--ly-coral);
+  --color-aqua: var(--ly-aqua);
+  --color-warm-yellow: var(--ly-yellow);
+  --color-sage: var(--ly-sage);
+  --color-olive: var(--ly-olive);
+  --color-cream: var(--ly-cream);
+  --color-forest: var(--ly-forest);
+  --color-terracotta: var(--ly-terracotta);
+  --color-surface: var(--ly-surface);
+  --color-dark: var(--ly-dark);
+  --color-grey: var(--ly-grey);
+  --color-border-subtle: var(--ly-border);
+  --font-sans: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ly-bg);
+  color: var(--ly-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Monochrome editorial surfaces (no colourful gradients) */
+.ly-gradient-hero {
+  background-color: #09090B;
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .ly-gradient-hero {
+  background-color: #18181B;
+  border-color: #27272A;
+}
+
+.ly-gradient-ai {
+  background-color: #09090B;
+  color: #FFFFFF;
+}
+
+:root[data-theme="dark"] .ly-gradient-ai {
+  background-color: #FFFFFF;
+  color: #09090B;
+}
+
+:root[data-theme="dark"] .ly-gradient-ai.text-white,
+:root[data-theme="dark"] .ly-gradient-ai .text-white {
+  color: #09090B;
+}
+
+.ly-gradient-story-ring {
+  background-color: #09090B;
+}
+
+:root[data-theme="dark"] .ly-gradient-story-ring {
+  background-color: #E4E4E7;
+}
+
+/* Dark mode safeguards for primary black fill utilities paired with text-white */
+@layer utilities {
+  :where([data-theme="dark"]) .bg-forest.text-white,
+  :where([data-theme="dark"]) .bg-forest .text-white,
+  :where([data-theme="dark"]) .hover\:bg-forest:hover.text-white {
+    color: #09090B;
+  }
+}
+
+/* Deep black footer styling with preserved logo typography contrast */
+footer.ly-footer-black {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+footer.ly-footer-black .text-dark {
+  color: #FFFFFF;
+}
+
+footer.ly-footer-black .text-grey {
+  color: #A1A1AA;
+}
+
+footer.ly-footer-black .hover\:text-forest:hover {
+  color: #E4E4E7;
+}
+
+.ly-card-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ly-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(9, 9, 11, 0.08);
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2.5px solid var(--ly-forest);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Visually hidden skip-link utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Hide scrollbars on horizontal stories strip while preserving scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

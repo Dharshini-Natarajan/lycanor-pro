@@ -1,0 +1,1512 @@
+// Curated topic-wise curriculum blueprints across LYCANOR pathways
+
+export interface TopicBlueprint {
+  title: string;
+  summary: string;
+  explanation?: string;
+  subtopics?: string[];
+  learningObjectives?: string[];
+  depth: string;
+  example: string;
+  exercise: string;
+  miniProject?: string;
+  estimatedMinutes?: number;
+  docTitle: string;
+  docUrl: string;
+  youtube?: { title: string; channel: string; query: string }[];
+}
+
+export interface ModuleBlueprint {
+  title: string;
+  desc: string;
+  objectives: string[];
+  depth: string;
+  assignment: string;
+  assignmentInstructions: string;
+  topics: TopicBlueprint[];
+}
+
+export interface PathSpecEntry {
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  prerequisites: string[];
+  estimatedHours: number;
+  miniProjects: string[];
+  finalTitle: string;
+  finalDesc: string;
+  modules: ModuleBlueprint[];
+}
+
+function yt(title: string, channel: string, query: string) {
+  return { title, channel, query };
+}
+
+export const EXTRA_CURATED_PATH_SPECS: PathSpecEntry[] = [
+  {
+    slug: 'artificial-intelligence',
+    title: 'AI Engineer — From Python Foundations to Production AI',
+    category: 'Artificial intelligence',
+    description:
+      'Complete 6-level AI Engineer curriculum covering Python programming, mathematics for AI, data handling, machine learning, deep learning transformers, and real-world deployment.',
+    prerequisites: [
+      'Basic computer fluency and willingness to write code daily',
+      'High-school algebra familiarity (vectors & graphs refreshed in Level 2)',
+    ],
+    estimatedHours: 140,
+    miniProjects: [
+      'Student Grade & Log Analyser CLI (Python)',
+      'Exploratory Census Data Dashboard (Pandas & Matplotlib)',
+      'Customer Churn Predictor with Cross-Validation',
+      'Image Classifier CNN & FastAPI Inference Service',
+    ],
+    finalTitle: 'End-to-End Deployed AI Application & Evaluation Report',
+    finalDesc:
+      'Design, train/integrate, evaluate, and deploy a full AI solution backed by clean Python modules, documented metrics, a REST inference API, and a live or local demo.',
+    modules: [
+      {
+        title: 'LEVEL 1 — Programming Foundations (Python)',
+        desc: 'Build rock-solid programming fluency in Python before touching AI frameworks.',
+        objectives: [
+          'Write readable, bug-free Python scripts using clean control flow and modular functions',
+          'Model real-world entities with OOP, handle runtime exceptions safely, and process files',
+        ],
+        depth: 'Must write functions, loops, dicts, and file parsers from memory without guessing syntax.',
+        assignment: 'Build a CLI Study Tracker & JSON Data Organiser',
+        assignmentInstructions:
+          'Write an object-oriented Python CLI that validates user inputs, handles corrupt files with try/except, and exports summary statistics to JSON and CSV.',
+        topics: [
+          {
+            title: 'Introduction to Python, Variables, Data Types & Operators',
+            summary: 'Understand Python runtime setup, primitive types, string formatting, and expressions.',
+            explanation:
+              'Install Python 3.12+ and virtual environments (`venv`), understand dynamic typing (`int`, `float`, `str`, `bool`, `None`), arithmetic/logical/comparison operators, and clean f-strings.',
+            subtopics: [
+              'Installing Python 3 & managing venv / pip',
+              'Variables, naming conventions (PEP 8), and type inspection',
+              'Numeric, boolean, string, and comparison/logical operators',
+              'Type casting and f-string formatting',
+            ],
+            learningObjectives: [
+              'Configure an isolated Python virtual environment cleanly',
+              'Evaluate expressions and avoid implicit type errors',
+            ],
+            depth: 'Fluent console I/O and clean variable naming without syntax errors.',
+            example: 'Write a unit converter accepting Celsius/Fahrenheit and formatting outputs.',
+            exercise: 'Create an interactive compound-interest & study-hours projection script.',
+            miniProject: 'Personal Daily Target & Pace Calculator CLI',
+            estimatedMinutes: 60,
+            docTitle: 'Python Official Tutorial — Informal Intro',
+            docUrl: 'https://docs.python.org/3/tutorial/introduction.html',
+            youtube: [
+              yt('Python Full Course for Beginners', 'freeCodeCamp', 'freeCodeCamp Python for Beginners'),
+              yt('Python Variables & Data Types', 'Corey Schafer', 'Corey Schafer Python Tutorial Basics'),
+            ],
+          },
+          {
+            title: 'Conditional Statements, Loops & Functions',
+            summary: 'Control program execution with branching, iteration, scope, and reusable functions.',
+            explanation:
+              'Master `if/elif/else`, truthiness, `for` & `while` loops, `break/continue`, list comprehensions, parameter defaults, `*args/**kwargs`, return values, and modular decomposition.',
+            subtopics: [
+              'if / elif / else and boolean short-circuiting',
+              'for loops, range(), enumerate(), zip(), and while loops',
+              'Functions, docstrings, type hints, and variable scope (LEGB)',
+              'List & dictionary comprehensions',
+            ],
+            learningObjectives: [
+              'Replace nested copy-pasted logic with clean pure functions',
+              'Use enumerate/zip and comprehensions idiomatically',
+            ],
+            depth: 'Solve algorithmic loops and write typed helper functions cleanly.',
+            example: 'Refactor a 40-line monolithic grading script into 4 pure functions.',
+            exercise: 'Write a password-strength validator and prime-sieve generator using functions.',
+            miniProject: 'Text Quiz & Flashcard Drill Engine',
+            estimatedMinutes: 75,
+            docTitle: 'Python Control Flow & Functions Docs',
+            docUrl: 'https://docs.python.org/3/tutorial/controlflow.html',
+            youtube: [
+              yt('Python Functions & Loops Explained', 'Corey Schafer', 'Corey Schafer Python Functions Loops'),
+            ],
+          },
+          {
+            title: 'Lists, Tuples, Sets & Dictionaries',
+            summary: 'Choose the right built-in collection based on mutability, uniqueness, and lookup speed.',
+            explanation:
+              'Learn slicing, mutability vs immutability, hash-table lookup O(1) in `dict` and `set`, set operations, nested dictionaries, and `collections` helpers (`Counter`, `defaultdict`).',
+            subtopics: [
+              'Lists, indexing, slicing, and shallow vs deep copies',
+              'Immutable Tuples and unpacking',
+              'Sets for uniqueness, union, and intersection',
+              'Dictionaries, .get(), .items(), Counter, defaultdict',
+            ],
+            learningObjectives: [
+              'Select the optimal collection for membership checks vs ordered sequences',
+              'Transform JSON-like nested dicts cleanly',
+            ],
+            depth: 'Zero off-by-one slicing mistakes; fluent dict aggregation.',
+            example: 'Index student skill records by user ID and aggregate top shared skills.',
+            exercise: 'Build a word-frequency & stopword analyser returning top 10 tokens.',
+            miniProject: 'Dataset Deduplicator & Tag Indexer',
+            estimatedMinutes: 75,
+            docTitle: 'Python Data Structures Guide',
+            docUrl: 'https://docs.python.org/3/tutorial/datastructures.html',
+            youtube: [
+              yt('Python Lists, Tuples, Sets & Dicts', 'Corey Schafer', 'Corey Schafer Python Lists Tuples Sets Dictionaries'),
+            ],
+          },
+          {
+            title: 'Object-Oriented Programming, Exception Handling & File Handling',
+            summary: 'Architect maintainable Python classes and safely read/write CSV, JSON, and logs.',
+            explanation:
+              'Master classes, `__init__`, dataclasses, composition vs inheritance, `try/except/else/finally`, custom exceptions, `pathlib.Path`, `csv`, and `json` context managers (`with open`).',
+            subtopics: [
+              'Classes, attributes, methods, @dataclass, and dunder methods',
+              'try / except / else / finally and raising meaningful exceptions',
+              'Context managers (`with open`), encoding UTF-8, and pathlib',
+              'Reading/writing JSON and CSV datasets reliably',
+            ],
+            learningObjectives: [
+              'Never crash scripts silently with bare `except:` blocks',
+              'Encapsulate state and behaviour cleanly using classes/dataclasses',
+            ],
+            depth: 'Production-safe file parsing with explicit error recovery.',
+            example: 'Create a `DatasetLoader` class that validates missing columns cleanly.',
+            exercise: 'Log parse failures without losing valid CSV rows.',
+            miniProject: 'Fault-Tolerant CSV-to-JSON Pipeline Utility',
+            estimatedMinutes: 90,
+            docTitle: 'Python OOP & Errors Documentation',
+            docUrl: 'https://docs.python.org/3/tutorial/classes.html',
+            youtube: [
+              yt('Python OOP Full Tutorial', 'Corey Schafer', 'Corey Schafer Python OOP Classes'),
+              yt('Exception Handling & Files in Python', 'Tech With Tim', 'Python Exception Handling File IO'),
+            ],
+          },
+        ],
+      },
+      {
+        title: 'LEVEL 2 — Mathematics for AI',
+        desc: 'Understand the mathematical foundations driving embeddings, optimisation, and ML models.',
+        objectives: [
+          'Interpret vectors, matrices, dot products, and cosine similarity in embedding spaces',
+          'Apply probability, distributions, and partial derivatives to loss minimisation',
+        ],
+        depth: 'Conceptual + geometric intuition backed by NumPy calculations.',
+        assignment: 'Implement Linear Algebra & Gradient Descent from Scratch in Python',
+        assignmentInstructions:
+          'Without scikit-learn or PyTorch, write dot product, cosine similarity, and 1-variable + 2-variable gradient descent in NumPy and plot convergence.',
+        topics: [
+          {
+            title: 'Linear Algebra: Vectors, Matrices & Geometric Intuition',
+            summary: 'How ML models represent features, images, and text embeddings as tensors.',
+            explanation:
+              'Study scalars, vectors, norms, dot product, cosine similarity, matrix multiplication, transposes, rank, identity/inverse matrices, and eigenvalues/PCA intuition.',
+            subtopics: [
+              'Vectors, magnitude (L1/L2 norms), and dot products',
+              'Matrix transformations & dimension alignment (m x n * n x p)',
+              'Cosine similarity for NLP embeddings & search',
+              'Eigenvalues, eigenvectors, and intuition for PCA',
+            ],
+            learningObjectives: [
+              'Predict matrix output shapes reliably before running code',
+              'Compute cosine similarity between two feature vectors',
+            ],
+            depth: 'Intuitive visual grasp — never confuse element-wise multiply with matmul.',
+            example: 'Rank 5 documents against a query vector using cosine similarity.',
+            exercise: 'Verify `(AB)^T = B^T A^T` numerically on random matrices.',
+            miniProject: 'Mini Vector Search Engine in Pure Python/NumPy',
+            estimatedMinutes: 90,
+            docTitle: '3Blue1Brown Essence of Linear Algebra Notes',
+            docUrl: 'https://www.3blue1brown.com/topics/linear-algebra',
+            youtube: [
+              yt('Essence of Linear Algebra', '3Blue1Brown', '3Blue1Brown Essence of Linear Algebra'),
+              yt('Mathematics for Machine Learning', 'freeCodeCamp', 'freeCodeCamp Linear Algebra Machine Learning'),
+            ],
+          },
+          {
+            title: 'Probability, Bayes Theorem & Statistical Distributions',
+            summary: 'Quantify uncertainty, model predictions, and avoid statistical fallacies.',
+            explanation:
+              'Learn conditional probability, Bayes theorem, random variables, expectation & variance, normal/binomial/Bernoulli distributions, correlation vs causation, and confidence intervals.',
+            subtopics: [
+              'Conditional probability, independence & Bayes Theorem',
+              'Mean, median, variance, standard deviation & percentiles',
+              'Normal, Bernoulli & Poisson distributions',
+              'Hypothesis testing & p-value pitfalls',
+            ],
+            learningObjectives: [
+              'Diagnose skewed metrics where mean misleads compared to median/p95',
+              'Interpret calibrated model probabilities & Bayes spam filters',
+            ],
+            depth: 'Practical statistical reasoning over real datasets.',
+            example: 'Build a tiny Naive Bayes spam scorer using word frequencies.',
+            exercise: 'Compare mean vs 95th-percentile latency on a long-tailed synthetic sample.',
+            miniProject: 'A/B Test Significance Calculator',
+            estimatedMinutes: 80,
+            docTitle: 'StatQuest Statistics Fundamentals',
+            docUrl: 'https://statquest.org/video-index/',
+            youtube: [
+              yt('Probability & Statistics for ML', 'StatQuest', 'StatQuest Probability Statistics Machine Learning'),
+            ],
+          },
+          {
+            title: 'Calculus Fundamentals: Derivatives, Chain Rule & Gradients',
+            summary: 'See how neural networks learn by stepping downhill along the gradient.',
+            explanation:
+              'Understand derivatives as rates of change, partial derivatives for multi-variable loss functions, the Chain Rule behind backpropagation, gradients, and learning-rate stability.',
+            subtopics: [
+              'Derivatives & tangent slopes',
+              'Partial derivatives & gradient vectors',
+              'The Chain Rule & computational graphs',
+              'Gradient descent, local minima, and learning rate tuning',
+            ],
+            learningObjectives: [
+              'Trace how weight updates reduce MSE loss iteratively',
+              'Spot divergence caused by overly large learning rates',
+            ],
+            depth: 'Able to derive and code gradient updates for linear regression manually.',
+            example: 'Plot loss curves for `lr = 0.001`, `0.1`, and `1.5` on `f(x) = (x - 3)^2`.',
+            exercise: 'Compute finite-difference numerical gradients to sanity-check analytic derivatives.',
+            miniProject: 'Interactive Gradient Descent Visualiser',
+            estimatedMinutes: 75,
+            docTitle: 'Khan Academy Multivariable Calculus',
+            docUrl: 'https://www.khanacademy.org/math/multivariable-calculus',
+            youtube: [
+              yt('Essence of Calculus', '3Blue1Brown', '3Blue1Brown Essence of Calculus'),
+            ],
+          },
+        ],
+      },
+      {
+        title: 'LEVEL 3 — Data Handling & Visualisation',
+        desc: 'Prepare messy real-world datasets cleanly with NumPy, Pandas, and plotting libraries.',
+        objectives: [
+          'Vectorise numerical workflows in NumPy without slow Python loops',
+          'Clean nulls, outliers, category skews, and publish insightful charts',
+        ],
+        depth: 'Clean exploratory notebooks ready for modelling without data leakage.',
+        assignment: 'Clean & Profile a Real-World Multi-Column Dataset',
+        assignmentInstructions:
+          'Load a messy CSV, document missingness & anomalies, impute/transform cleanly, and produce 4 clear visualisations answering factual questions.',
+        topics: [
+          {
+            title: 'NumPy Array Computing & Vectorisation',
+            summary: 'Perform high-speed N-dimensional array math, broadcasting, and masking.',
+            explanation:
+              'Master `ndarray` shapes, `dtype`, slicing, boolean indexing, broadcasting rules, aggregations along axes (`axis=0` vs `axis=1`), and random seeding for reproducibility.',
+            subtopics: [
+              'ndarray shapes, strides & dtypes',
+              'Broadcasting & axis aggregations',
+              'Boolean masking & np.where()',
+              'np.random.default_rng reproducible sampling',
+            ],
+            learningObjectives: [
+              'Eliminate nested Python loops over matrices via vectorisation',
+              'Standardise feature matrices along columns (`axis=0`)',
+            ],
+            depth: 'Fluent tensor shape reasoning.',
+            example: 'Z-score normalise a `(1000, 12)` feature matrix in 2 lines of NumPy.',
+            exercise: 'Compute pairwise Euclidean distances without loops using broadcasting.',
+            miniProject: 'NumPy Image Filter & Kernel Convolution Script',
+            estimatedMinutes: 60,
+            docTitle: 'NumPy Quickstart Official Docs',
+            docUrl: 'https://numpy.org/doc/stable/user/quickstart.html',
+            youtube: [
+              yt('Complete NumPy Tutorial', 'freeCodeCamp', 'freeCodeCamp NumPy tutorial Python'),
+            ],
+          },
+          {
+            title: 'Pandas DataFrames, Data Cleaning & Preprocessing',
+            summary: 'Inspect, merge, group, deduplicate, and clean tabular datasets safely.',
+            explanation:
+              'Learn `read_csv`, `.info()`, `.isna()`, `.dropna()`, `.fillna()`, `groupby().agg()`, joins/merges, date parsing, encoding categoricals cleanly, and scaling numerical columns.',
+            subtopics: [
+              'DataFrame selection (.loc vs .iloc)',
+              'Handling missing values, duplicates & data types',
+              'GroupBy aggregations, pivot tables & merges',
+              'Feature scaling & categorical encoding without train-test leakage',
+            ],
+            learningObjectives: [
+              'Catch silent string/NaN corruptions before feeding models',
+              'Prevent target leakage during train/test preprocessing',
+            ],
+            depth: 'Disciplined data audit before any model training.',
+            example: 'Build a reproducible cleaning pipeline converting messy currencies and dates.',
+            exercise: 'Diagnose and fix 5 deliberate anomalies planted in a sample CSV.',
+            miniProject: 'Automated Dataset Quality Audit Report',
+            estimatedMinutes: 85,
+            docTitle: 'Pandas 10 Minutes & User Guide',
+            docUrl: 'https://pandas.pydata.org/docs/user_guide/10min.html',
+            youtube: [
+              yt('Pandas Full Data Analysis Course', 'Keith Galli', 'Keith Galli Pandas Data Science'),
+            ],
+          },
+          {
+            title: 'Data Visualisation & Exploratory Data Analysis (EDA)',
+            summary: 'Communicate distributions, correlations, and outliers accurately with charts.',
+            explanation:
+              'Use Matplotlib and Seaborn for histograms, boxplots, scatter plots, heatmaps, and time-series trends—focusing on readable labels, honest axes, and insight clarity.',
+            subtopics: [
+              'Histograms, KDE & boxplots for distribution checks',
+              'Scatter plots & correlation heatmaps',
+              'Matplotlib figure/axes object-oriented API',
+              'Avoiding misleading truncated axes & chart clutter',
+            ],
+            learningObjectives: [
+              'Choose the exact chart type matching each question',
+              'Spot class imbalance and outliers visually before training',
+            ],
+            depth: 'Publication-grade labelled plots.',
+            example: 'Plot target class balance + feature correlation matrix side by side.',
+            exercise: 'Identify 3 actionable business/model insights purely from EDA visuals.',
+            miniProject: 'EDA Visual Notebook for Public Kaggle Dataset',
+            estimatedMinutes: 60,
+            docTitle: 'Matplotlib & Seaborn Tutorials',
+            docUrl: 'https://seaborn.pydata.org/tutorial.html',
+            youtube: [
+              yt('Matplotlib & Seaborn EDA Tutorial', 'freeCodeCamp', 'Python Data Visualization Matplotlib Seaborn'),
+            ],
+          },
+        ],
+      },
+      {
+        title: 'LEVEL 4 — Machine Learning',
+        desc: 'Train, tune, and rigorously evaluate classical supervised & unsupervised ML models.',
+        objectives: [
+          'Distinguish regression, classification, and clustering problems clearly',
+          'Build scikit-learn Pipelines with cross-validation and proper evaluation metrics',
+        ],
+        depth: 'Zero train-test leakage; choose metrics aligned with business cost.',
+        assignment: 'Train & Compare 3 ML Models on Tabular Data',
+        assignmentInstructions:
+          'Split train/validation/test cleanly, construct a `ColumnTransformer + Pipeline`, compare Logistic Regression, Random Forest, and Gradient Boosting using F1/ROC-AUC, and document failure cases.',
+        topics: [
+          {
+            title: 'Supervised vs Unsupervised Learning, Regression & Classification',
+            summary: 'Understand core ML paradigms, decision boundaries, and overfitting vs underfitting.',
+            explanation:
+              'Learn labelled vs unlabelled learning, bias-variance tradeoff, Linear Regression, Logistic Regression, k-NN, Decision Trees, and Random Forests/Gradient Boosting (XGBoost/LightGBM).',
+            subtopics: [
+              'Train / Validation / Test splitting & overfitting diagnosis',
+              'Linear & Ridge/Lasso Regression',
+              'Logistic Regression, Decision Trees & Random Forests',
+              'Gradient Boosted Trees intuition',
+            ],
+            learningObjectives: [
+              'Diagnose high variance vs high bias from learning curves',
+              'Establish a simple baseline before trying complex ensembles',
+            ],
+            depth: 'Rigorous baseline-first experimentation.',
+            example: 'Fit a baseline Ridge regressor before training GradientBoostingRegressor.',
+            exercise: 'Plot training vs validation RMSE across increasing polynomial degrees.',
+            miniProject: 'Housing Price Baseline & Ensemble Benchmark',
+            estimatedMinutes: 90,
+            docTitle: 'Scikit-Learn Supervised Learning Guide',
+            docUrl: 'https://scikit-learn.org/stable/supervised_learning.html',
+            youtube: [
+              yt('Machine Learning Course with Scikit-Learn', 'freeCodeCamp', 'Scikit-Learn Machine Learning freeCodeCamp'),
+              yt('StatQuest Machine Learning Playlist', 'StatQuest', 'StatQuest Machine Learning'),
+            ],
+          },
+          {
+            title: 'Unsupervised Learning (Clustering & Dimensionality Reduction)',
+            summary: 'Discover hidden structure with K-Means, DBSCAN, and PCA.',
+            explanation:
+              'Explore centroid clustering (`K-Means`, Elbow & Silhouette checks), density clustering (`DBSCAN`), and Principal Component Analysis (`PCA`) for compression and visualisation.',
+            subtopics: [
+              'K-Means & choosing k with Silhouette / Inertia',
+              'DBSCAN for arbitrary-shape clusters & noise',
+              'PCA variance explained & feature projection',
+            ],
+            learningObjectives: [
+              'Scale features properly before distance-based clustering',
+              'Interpret cluster profiles cleanly for stakeholders',
+            ],
+            depth: 'Practical segmentation fluency.',
+            example: 'Segment synthetic customer behaviour and profile each cluster centroid.',
+            exercise: 'Compare K-Means with and without `StandardScaler` on mismatched units.',
+            miniProject: 'Customer Segmentation & PCA Visualiser',
+            estimatedMinutes: 65,
+            docTitle: 'Scikit-Learn Clustering & PCA',
+            docUrl: 'https://scikit-learn.org/stable/modules/clustering.html',
+            youtube: [
+              yt('K-Means, DBSCAN & PCA Explained', 'StatQuest', 'StatQuest K-means PCA'),
+            ],
+          },
+          {
+            title: 'Feature Engineering & Model Evaluation (Precision, Recall, ROC-AUC)',
+            summary: 'Measure real model quality—especially on imbalanced real-world data.',
+            explanation:
+              'Why 99% accuracy fails on 1% fraud detection: learn Confusion Matrix, Precision, Recall, F1, PR-AUC vs ROC-AUC, Stratified K-Fold CV, hyperparameter tuning, and sklearn Pipelines.',
+            subtopics: [
+              'Precision, Recall, F1-Score & Threshold tuning',
+              'Stratified K-Fold Cross-Validation',
+              'Feature transforms (log, target/one-hot, interactions)',
+              'Scikit-Learn Pipeline + ColumnTransformer zero-leakage pattern',
+            ],
+            learningObjectives: [
+              'Never call `.fit_transform()` on the full dataset before splitting',
+              'Select precision vs recall thresholds matching real consequences',
+            ],
+            depth: 'Production-grade ML hygiene.',
+            example: 'Catch feature-scaling leakage in a broken script and fix with `Pipeline`.',
+            exercise: 'Tune decision threshold on an imbalanced classifier to achieve >= 0.85 recall.',
+            miniProject: 'Zero-Leakage Fraud / Churn Evaluation Pipeline',
+            estimatedMinutes: 85,
+            docTitle: 'Scikit-Learn Model Evaluation Docs',
+            docUrl: 'https://scikit-learn.org/stable/modules/model_evaluation.html',
+            youtube: [
+              yt('ROC, AUC, Confusion Matrix & CV', 'StatQuest', 'StatQuest Confusion Matrix ROC AUC Cross Validation'),
+            ],
+          },
+        ],
+      },
+      {
+        title: 'LEVEL 5 — Deep Learning & Neural Architectures',
+        desc: 'Master neural networks, backpropagation, CNNs, sequence models, and Transformers.',
+        objectives: [
+          'Build training loops in PyTorch with proper loss, optimiser, and GPU/CPU hygiene',
+          'Understand CNNs for vision and Self-Attention / Transformers for NLP/multimodal AI',
+        ],
+        depth: 'Understand shapes, forward pass, loss backward, and fine-tuning.',
+        assignment: 'Train & Evaluate a PyTorch Neural Classifier',
+        assignmentInstructions:
+          'Write a clean PyTorch dataset + training/validation loop with checkpoint saving, loss plotting, and confusion matrix error analysis.',
+        topics: [
+          {
+            title: 'Neural Networks, Activation Functions & Backpropagation',
+            summary: 'Build MLPs, understand ReLU/GELU/Sigmoid/Softmax, and train with AdamW.',
+            explanation:
+              'Explore perceptrons, universal approximation intuition, non-linear activations (`ReLU`, `GELU`, `Sigmoid`, `Softmax`), Cross-Entropy vs MSE loss, backpropagation, Dropout, and Batch/LayerNorm.',
+            subtopics: [
+              'Tensors, autograd, and computational graphs',
+              'Activations: ReLU, LeakyReLU, GELU, Sigmoid, Softmax',
+              'Optimisers (SGD+Momentum, Adam, AdamW) & weight decay',
+              'Regularisation: Dropout, Early Stopping, Normalization',
+            ],
+            learningObjectives: [
+              'Explain why linear layers without activations collapse to one linear map',
+              'Debug vanishing gradients or zero_grad() bugs in training loops',
+            ],
+            depth: 'Write PyTorch `nn.Module` and training loops without copy-paste confusion.',
+            example: 'Train an MLP on Fashion-MNIST/tabular classification and inspect misclassified samples.',
+            exercise: 'Deliberately omit `optimizer.zero_grad()`, observe loss behaviour, then fix it.',
+            miniProject: 'Micrograd / PyTorch Tabular Classifier',
+            estimatedMinutes: 90,
+            docTitle: 'PyTorch Learn the Basics',
+            docUrl: 'https://pytorch.org/tutorials/beginner/basics/intro.html',
+            youtube: [
+              yt('Neural Networks Zero to Hero', 'Andrej Karpathy', 'Andrej Karpathy Neural Networks Zero to Hero'),
+              yt('Deep Learning with PyTorch', 'freeCodeCamp', 'freeCodeCamp PyTorch Deep Learning'),
+            ],
+          },
+          {
+            title: 'Convolutional Neural Networks (CNNs) & Computer Vision',
+            summary: 'Extract spatial visual features using convolutions, pooling, and transfer learning.',
+            explanation:
+              'Understand kernels/filters, stride, padding, feature maps, ResNet residual skip connections, data augmentation, and transfer learning with pretrained vision backbones.',
+            subtopics: [
+              'Convolution kernels, receptive fields & pooling',
+              'ResNet skip connections',
+              'Image augmentations & normalisation',
+              'Fine-tuning pretrained models vs training from scratch',
+            ],
+            learningObjectives: [
+              'Fine-tune a pretrained CNN efficiently on a small custom dataset',
+              'Avoid image preprocessing mismatches between training and inference',
+            ],
+            depth: 'Applied computer vision fluency.',
+            example: 'Fine-tune ResNet18 / MobileNetV3 for a custom 3-class image dataset.',
+            exercise: 'Inspect false positives via Grad-CAM or top loss images.',
+            miniProject: 'Pretrained Document / Defect Image Classifier',
+            estimatedMinutes: 85,
+            docTitle: 'PyTorch Transfer Learning Vision Tutorial',
+            docUrl: 'https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html',
+            youtube: [
+              yt('CNNs & Vision Explained Clearly', 'Stanford CS231n / DeepLearningAI', 'Convolutional Neural Networks Deep Learning'),
+            ],
+          },
+          {
+            title: 'RNNs, Attention Mechanisms & Transformers',
+            summary: 'Understand sequence modelling, self-attention, tokenisation, and modern LLMs.',
+            explanation:
+              'Trace sequence evolution from RNN/LSTM vanishing memory to Scaled Dot-Product Self-Attention (`Q, K, V`), Positional Encodings, Encoder vs Decoder Transformers, and Hugging Face pipelines.',
+            subtopics: [
+              'Why RNNs/LSTMs struggled on long context',
+              'Queries, Keys, Values & Multi-Head Self-Attention',
+              'Tokenisation (BPE), embeddings & context windows',
+              'Using Hugging Face Transformers & fine-tuning vs RAG',
+            ],
+            learningObjectives: [
+              'Explain Query-Key-Value attention scores intuitively',
+              'Choose between embeddings + RAG vs task-specific fine-tuning',
+            ],
+            depth: 'Clear architectural mental model of modern AI systems.',
+            example: 'Run sentence embeddings + semantic similarity classification with Transformers.',
+            exercise: 'Implement single-head scaled dot-product attention in 12 lines of PyTorch.',
+            miniProject: 'Custom Semantic Search & Text Classifier',
+            estimatedMinutes: 95,
+            docTitle: 'Hugging Face NLP / LLM Course',
+            docUrl: 'https://huggingface.co/learn/nlp-course',
+            youtube: [
+              yt("Let's build GPT from scratch", 'Andrej Karpathy', 'Andrej Karpathy Let us build GPT'),
+              yt('Attention in Transformers Visually', '3Blue1Brown', '3Blue1Brown Attention Transformers'),
+            ],
+          },
+        ],
+      },
+      {
+        title: 'LEVEL 6 — Practical Implementation, Deployment & Portfolio',
+        desc: 'Ship reliable AI APIs, containerised services, version-controlled experiments, and real projects.',
+        objectives: [
+          'Expose trained models or LLM pipelines via typed FastAPI endpoints with validation',
+          'Package reproducible environments with Git, GitHub, tests, and clear README documentation',
+        ],
+        depth: 'End-to-end engineering — code that runs cleanly on another machine.',
+        assignment: 'Serve & Test an AI Inference API',
+        assignmentInstructions:
+          'Wrap an ML model or RAG service in FastAPI + Pydantic validation, write pytest endpoint tests, add a Dockerfile, and write a benchmark/limitation README.',
+        topics: [
+          {
+            title: 'API Development & Model Serving with FastAPI & Pydantic',
+            summary: 'Build fast, validated inference endpoints handling latency, batching, and errors.',
+            explanation:
+              'Design REST endpoints (`/health`, `/predict`, `/evaluate`), enforce strict Pydantic request/response contracts, handle model loading on startup (`lifespan`), and protect secrets.',
+            subtopics: [
+              'FastAPI routing & Pydantic schema validation',
+              'Model loading lifecycle & memory efficiency',
+              'Structured JSON error responses & timeouts',
+              'Testing endpoints with pytest + TestClient',
+            ],
+            learningObjectives: [
+              'Never load heavy model weights inside every HTTP request',
+              'Reject malformed payloads with clear HTTP 400/422 errors',
+            ],
+            depth: 'Production API reliability.',
+            example: 'Wrap a saved joblib/PyTorch model behind `/predict` with schema validation.',
+            exercise: 'Write 5 pytest tests verifying valid predictions and invalid payload rejection.',
+            miniProject: 'FastAPI AI Microservice with Swagger Docs',
+            estimatedMinutes: 80,
+            docTitle: 'FastAPI Official Tutorial',
+            docUrl: 'https://fastapi.tiangolo.com/tutorial/',
+            youtube: [
+              yt('Deploy ML Models with FastAPI & Docker', 'Patrick Loeber', 'FastAPI Machine Learning Deployment Docker'),
+            ],
+          },
+          {
+            title: 'Git, GitHub, Testing & Model Deployment',
+            summary: 'Collaborate professionally with Git workflows, reproducibility, Docker, and cloud deploys.',
+            explanation:
+              'Master branching, clean commits, `.gitignore` (never commit huge weights or `.env` secrets!), writing `README.md` with architecture & evaluation numbers, Docker containers, and portfolio storytelling.',
+            subtopics: [
+              'Git branching, PRs, and excluding data/models cleanly',
+              'Deterministic requirements.txt / pyproject.toml',
+              'Dockerising Python AI services',
+              'Writing credible engineering READMEs & live demos',
+            ],
+            learningObjectives: [
+              'Zero committed API keys or broken setup instructions in GitHub repos',
+              'Document real metrics, edge-case failures, and limitations transparently',
+            ],
+            depth: 'Employer- & client-ready project presentation.',
+            example: 'Audit a GitHub repo to verify someone else can clone and run it in 3 steps.',
+            exercise: 'Publish your capstone repo with architecture diagram, tests, and usage GIF/demo.',
+            miniProject: 'Containerised Capstone AI Portfolio Repo',
+            estimatedMinutes: 70,
+            docTitle: 'GitHub Docs — Best Practices',
+            docUrl: 'https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories',
+            youtube: [
+              yt('Git & GitHub + Docker for Developers', 'TechWorld with Nana', 'TechWorld with Nana Docker Git Tutorial'),
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'frontend-development',
+    title: 'Frontend Engineer — React, TypeScript & Modern UI Architecture',
+    category: 'Frontend development',
+    description:
+      'Progress from accessible HTML/CSS & DOM fundamentals to React, TypeScript, state architecture, performance optimisation, and automated UI testing.',
+    prerequisites: ['Basic HTML/CSS familiarity helpful'],
+    estimatedHours: 80,
+    miniProjects: [
+      'Accessible Design System Component Pack',
+      'Interactive Searchable Data Dashboard',
+      'React + TypeScript Multi-Step Builder with URL State',
+    ],
+    finalTitle: 'Accessible Multi-View Frontend Application & Test Suite',
+    finalDesc:
+      'Build a responsive, keyboard-accessible React + TypeScript web application connected to live APIs with Playwright/Vitest verification and Core Web Vitals checks.',
+    modules: [
+      {
+        title: 'Level 1: Modern CSS, Layout & Accessibility',
+        desc: 'Master Grid, Flexbox, container queries, responsive typography, and WCAG semantics.',
+        objectives: [
+          'Build zero-overflow responsive layouts across mobile, tablet, and desktop',
+          'Use native semantic controls (`<dialog>`, `<button>`, labels, focus states)',
+        ],
+        depth: 'Pixel-accurate responsive craft without layout hacks.',
+        assignment: 'Build a Responsive Themeable UI Kit',
+        assignmentInstructions:
+          'Create Light/Dark themed Card, Modal, Tabs, and Responsive Sidebar components tested with keyboard-only Tab navigation.',
+        topics: [
+          {
+            title: 'CSS Grid, Flexbox & Fluid Responsive Tokens',
+            summary: 'Combine CSS custom properties, intrinsic Grid, and mobile-first breakpoints.',
+            subtopics: ['CSS variables & theme tokens', 'Subgrid & auto-fit grids', 'Flex alignment', 'clamp() fluid typography'],
+            depth: 'Practical Mastery.',
+            example: 'Build a dashboard shell collapsing cleanly to a bottom mobile bar.',
+            exercise: 'Verify zero horizontal scrollbar at 360px and 1280px viewports.',
+            miniProject: 'Responsive Portfolio & Theme Switcher',
+            docTitle: 'MDN CSS Layout Cookbook',
+            docUrl: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Layout_cookbook',
+            youtube: [yt('CSS Grid & Flexbox Deep Dive', 'Kevin Powell', 'Kevin Powell CSS Grid Flexbox')],
+          },
+          {
+            title: 'Web Accessibility (WCAG), Forms & Keyboard Interaction',
+            summary: 'Ensure screen readers, keyboard users, and touch devices operate smoothly.',
+            subtopics: ['Focus management & skip links', 'ARIA roles only when native semantics miss', 'Form validation & error summaries', '4.5:1 colour contrast'],
+            depth: 'Production Standard.',
+            example: 'Replace click-handler `<div>` menus with accessible `<dialog>` and `<button>` controls.',
+            exercise: 'Navigate and submit your form using only Tab, Shift+Tab, Enter, and Escape.',
+            miniProject: 'WCAG-Audited Multi-Step Onboarding Form',
+            docTitle: 'web.dev Learn Accessibility',
+            docUrl: 'https://web.dev/learn/accessibility/',
+            youtube: [yt('Web Accessibility Practical Guide', 'web.dev', 'Google Chrome Developers Accessibility')],
+          },
+        ],
+      },
+      {
+        title: 'Level 2: Modern JavaScript, TypeScript & Async Architecture',
+        desc: 'Write strictly typed asynchronous client logic with predictable state transitions.',
+        objectives: ['Eliminate runtime `undefined` crashes using TypeScript narrowing', 'Handle fetch timeouts, race conditions, and optimistic UI safely'],
+        depth: 'Zero `any`; explicit error & loading states everywhere.',
+        assignment: 'Build a Type-Safe API Explorer',
+        assignmentInstructions: 'Connect to a public REST API with AbortController cancellation, caching, search debouncing, and typed Zod validation.',
+        topics: [
+          {
+            title: 'TypeScript Generics, Narrowing & Async Patterns',
+            summary: 'Use discriminated unions, async/await, and AbortController cleanly.',
+            subtopics: ['Discriminated union states (idle/loading/error/ready)', 'Type narrowing & generics', 'Fetch + AbortController', 'Zod runtime validation'],
+            depth: 'Production Standard.',
+            example: 'Model API states as discriminated unions so impossible states cannot render.',
+            exercise: 'Implement debounced search cancelling stale in-flight requests cleanly.',
+            miniProject: 'Type-Safe GitHub Repo Inspector Widget',
+            docTitle: 'TypeScript Handbook',
+            docUrl: 'https://www.typescriptlang.org/docs/handbook/intro.html',
+            youtube: [yt('TypeScript Full Course', 'Matt Pocock / Total TypeScript', 'Total TypeScript Beginners Guide')],
+          },
+        ],
+      },
+      {
+        title: 'Level 3: React Component Design, State & Performance',
+        desc: 'Structure scalable React components, hooks, custom hooks, and Core Web Vitals.',
+        objectives: ['Avoid unnecessary effects & prop-drilling messes', 'Build tested React interfaces with smooth loading skeletons'],
+        depth: 'Clean React 19 mental model.',
+        assignment: 'Build & Test an Interactive Workspace',
+        assignmentInstructions: 'Implement filterable, paginated feed UI with URL query syncing, skeleton loading states, and unit/E2E tests.',
+        topics: [
+          {
+            title: 'React State Design, Custom Hooks & Effect Discipline',
+            summary: 'Derive state during render instead of redundant `useEffect` sync chains.',
+            subtopics: ['Derived state vs useState', 'Clean custom hooks', 'Context vs URL state', 'Optimistic updates & error boundaries'],
+            depth: 'Production Standard.',
+            example: 'Extract paginated filter state cleanly into URL search params.',
+            exercise: 'Refactor unnecessary `useEffect` state mirrors into direct computed values.',
+            miniProject: 'Filterable Project Showcase Board',
+            docTitle: 'React Official Docs — You Might Not Need an Effect',
+            docUrl: 'https://react.dev/learn/you-might-not-need-an-effect',
+            youtube: [yt('React 19 Best Practices', 'Jack Herrington / Web Dev Simplified', 'React Best Practices Custom Hooks')],
+          },
+          {
+            title: 'Performance (LCP/INP) & UI Testing (Vitest / Playwright)',
+            summary: 'Optimise images, bundle size, and verify flows automatically.',
+            subtopics: ['LCP & INP diagnostics', 'Image lazy loading & aspect-ratio stability', 'Testing user flows with Playwright'],
+            depth: 'Zero layout shift; tested workflows.',
+            example: 'Eliminate CLS by reserving explicit aspect ratios on media cards.',
+            exercise: 'Write an end-to-end Playwright test checking form submit & validation error display.',
+            miniProject: 'Performance-Audited React Portfolio',
+            docTitle: 'Playwright & web.dev Vitals',
+            docUrl: 'https://web.dev/explore/learn-core-web-vitals',
+            youtube: [yt('Core Web Vitals & Playwright Testing', 'Chrome for Developers', 'Playwright testing tutorial')],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'backend-development',
+    title: 'Backend Engineer — APIs, PostgreSQL, Auth & Distributed Reliability',
+    category: 'Backend development',
+    description:
+      'Master HTTP/REST design, authentication, PostgreSQL relational modelling, caching, rate limiting, background jobs, and secure production backend engineering.',
+    prerequisites: ['Basic comfort with at least one language (JS/TS or Python)'],
+    estimatedHours: 85,
+    miniProjects: ['Rate-Limited Notes REST API', 'PostgreSQL Role-Based Multi-Tenant Schema', 'Signed Upload & Webhook Processor'],
+    finalTitle: 'Secure, Tested Multi-Role Backend Service',
+    finalDesc: 'Design and document a production-grade API backed by PostgreSQL, RBAC/RLS permissions, structured validation, audit logging, and automated integration tests.',
+    modules: [
+      {
+        title: 'Level 1: HTTP, REST API Design & Validation',
+        desc: 'Design predictable API contracts with idempotency, pagination, and explicit status codes.',
+        objectives: ['Validate untrusted JSON strictly on entry', 'Return consistent machine-readable error contracts'],
+        depth: 'Backend never trusts frontend validation.',
+        assignment: 'Design & Implement a Versioned CRUD API',
+        assignmentInstructions: 'Build paginated GET, validated POST/PATCH, rate limiting, and integration tests covering 400/401/403/404 paths.',
+        topics: [
+          {
+            title: 'REST Semantics, Status Codes & Input Sanitisation',
+            summary: 'Use proper HTTP verbs, status codes, schema validation, and pagination.',
+            subtopics: ['Idempotent PUT/DELETE vs POST', 'Cursor vs offset pagination', 'Zod/Pydantic strict schema validation', 'Consistent JSON error envelopes'],
+            depth: 'Production Standard.',
+            example: 'Design a `/v1/projects` API returning 422 on malformed fields and 429 when rate-limited.',
+            exercise: 'Test edge payloads (oversized strings, null bytes, unexpected types).',
+            miniProject: 'Validated Support Ticket API',
+            docTitle: 'MDN HTTP Overview',
+            docUrl: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview',
+            youtube: [yt('Backend Engineering & REST APIs', 'Hussein Nasser', 'Hussein Nasser Backend Engineering')],
+          },
+        ],
+      },
+      {
+        title: 'Level 2: PostgreSQL Modelling, Indexing & Security',
+        desc: 'Design normalised schemas, foreign keys, query plans, and database-level security.',
+        objectives: ['Prevent SQL injection and N+1 queries', 'Enforce authorization with Row-Level Security or server guards'],
+        depth: 'Inspect `EXPLAIN ANALYZE` on slow queries.',
+        assignment: 'Optimise & Secure a Multi-Role Relational Schema',
+        assignmentInstructions: 'Model tables with foreign keys, composite indexes, and test unauthorized cross-tenant access rejection.',
+        topics: [
+          {
+            title: 'Relational Schemas, Transactions & Indexes',
+            summary: 'Use constraints, ACID transactions, B-tree indexes, and EXPLAIN plans.',
+            subtopics: ['Primary/Foreign keys & ON DELETE rules', 'Transactions & isolation levels', 'Composite indexes & sequential scan elimination'],
+            depth: 'Applied Fluency.',
+            example: 'Wrap an invoice + compensation ledger update inside a single transaction.',
+            exercise: 'Compare query timing before and after adding a composite `(user_id, created_at desc)` index.',
+            miniProject: 'Order & Ledger Transaction Schema',
+            docTitle: 'PostgreSQL Official Documentation',
+            docUrl: 'https://www.postgresql.org/docs/current/tutorial.html',
+            youtube: [yt('PostgreSQL Indexing & Internals', 'Hussein Nasser', 'Hussein Nasser PostgreSQL Indexing')],
+          },
+          {
+            title: 'Authentication, RBAC, Rate Limiting & Audit Logs',
+            summary: 'Protect endpoints with sessions/JWTs, password hashing, and abuse controls.',
+            subtopics: ['Session cookies (HttpOnly/SameSite) vs JWT tradeoffs', 'Argon2/bcrypt password hashing', 'Sliding-window rate limiting', 'Audit log trails'],
+            depth: 'Zero-trust authorization checks on every mutation.',
+            example: 'Verify caller ownership AND role server-side before returning private rows.',
+            exercise: 'Write tests proving Role A receives 403 on Role B private endpoints.',
+            miniProject: 'Role-Guarded API Middleware Suite',
+            docTitle: 'OWASP API Security Top 10',
+            docUrl: 'https://owasp.org/API-Security/',
+            youtube: [yt('API Authentication & Security Best Practices', 'freeCodeCamp', 'API Authentication Security JWT Sessions')],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'machine-learning',
+    title: 'Machine Learning — Classical Algorithms to Production Pipelines',
+    category: 'Machine learning',
+    description: 'Deep dive into supervised/unsupervised ML algorithms, mathematical loss functions, hyperparameter optimisation, explainability, and reproducible ML pipelines.',
+    prerequisites: ['Python basics', 'NumPy & Pandas fundamentals'],
+    estimatedHours: 95,
+    miniProjects: ['Credit Risk Classifier', 'Time-Series Demand Forecaster', 'SHAP Feature Explainability Report'],
+    finalTitle: 'Benchmarked End-to-End Machine Learning System',
+    finalDesc: 'Build, evaluate, explain (SHAP/permutation importance), and containerise an ML solution on real tabular or time-series data.',
+    modules: [
+      {
+        title: 'Level 1: Core Algorithms & Mathematical Intuition',
+        desc: 'Understand linear models, trees, SVMs, ensembles, and loss surfaces.',
+        objectives: ['Explain bias-variance tradeoffs clearly', 'Tune regularisation (L1/L2) properly'],
+        depth: 'Know when linear models outperform trees and vice versa.',
+        assignment: 'Benchmark Linear vs Tree Models',
+        assignmentInstructions: 'Train Ridge, ElasticNet, RandomForest, and XGBoost on a regression task with error analysis.',
+        topics: [
+          {
+            title: 'Linear Models, Regularisation & Gradient Descent',
+            summary: 'Master OLS, Ridge (L2), Lasso (L1), and Logistic loss optimisation.',
+            subtopics: ['MSE vs Log Loss', 'L1 sparsity vs L2 shrinkage', 'Scaling sensitivity'],
+            depth: 'Strong mathematical grasp.',
+            example: 'Compare Lasso vs Ridge coefficients across correlated features.',
+            exercise: 'Observe feature weight explosion when unregularised collinear features exist.',
+            miniProject: 'Regularised Pricing Predictor',
+            docTitle: 'Scikit-Learn Linear Models',
+            docUrl: 'https://scikit-learn.org/stable/modules/linear_model.html',
+            youtube: [yt('Ridge & Lasso Regression Clearly Explained', 'StatQuest', 'StatQuest Ridge Lasso Regression')],
+          },
+          {
+            title: 'Decision Trees, Random Forests & Gradient Boosting (XGBoost/LightGBM)',
+            summary: 'Master bagging vs boosting and handle mixed tabular datasets.',
+            subtopics: ['Gini/Entropy splits', 'Bagging & Random Forest OOB error', 'Gradient Boosted residuals & early stopping'],
+            depth: 'Tabular ML mastery.',
+            example: 'Prevent overfitting in XGBoost with `max_depth`, `subsample`, and `early_stopping_rounds`.',
+            exercise: 'Plot validation loss vs boosting iterations.',
+            miniProject: 'Gradient Boosted Churn Classifier',
+            docTitle: 'XGBoost Official Tutorials',
+            docUrl: 'https://xgboost.readthedocs.io/en/stable/tutorials/index.html',
+            youtube: [yt('XGBoost Step-by-Step', 'StatQuest', 'StatQuest XGBoost Part 1')],
+          },
+        ],
+      },
+      {
+        title: 'Level 2: Validation, Explainability & Production Readiness',
+        desc: 'Ensure temporal correctness, calibration, SHAP interpretability, and drift monitoring.',
+        objectives: ['Prevent time-series leakage using TimeSeriesSplit', 'Explain individual predictions transparently'],
+        depth: 'Reliable real-world ML.',
+        assignment: 'Ship a Calibrated & Explained ML Pipeline',
+        assignmentInstructions: 'Add probability calibration, permutation importance / SHAP plots, and unit tests for feature transforms.',
+        topics: [
+          {
+            title: 'Cross-Validation, Calibration & Model Explainability (SHAP)',
+            summary: 'Verify why a model makes predictions and detect spurious shortcuts.',
+            subtopics: ['GroupKFold & TimeSeriesSplit', 'Probability calibration curves', 'Permutation importance & SHAP values'],
+            depth: 'Production ML Standard.',
+            example: 'Use `GroupKFold` by customer ID so the same customer never spans train & validation.',
+            exercise: 'Audit top 5 SHAP drivers on incorrect predictions.',
+            miniProject: 'Explainable Risk Scoring Pipeline',
+            docTitle: 'SHAP Official Docs',
+            docUrl: 'https://shap.readthedocs.io/en/latest/',
+            youtube: [yt('SHAP Explainability & Model Evaluation', 'StatQuest', 'SHAP Machine Learning Explainability Python')],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'deep-learning',
+    title: 'Deep Learning — PyTorch, Vision, Sequences & Fine-Tuning',
+    category: 'Deep learning',
+    description: 'Master neural computation, backpropagation, CNNs, sequence transformers, mixed-precision training, and model optimisation.',
+    prerequisites: ['Python', 'Linear algebra & basic ML familiarity'],
+    estimatedHours: 100,
+    miniProjects: ['PyTorch Custom Autograd Check', 'Fine-Tuned Vision Classifier', 'Quantised ONNX Inference Benchmark'],
+    finalTitle: 'Custom Trained/Fine-Tuned Deep Learning System & Error Analysis',
+    finalDesc: 'Deliver a reproducible PyTorch training pipeline with validation diagnostics, ablation experiments, and exported ONNX/TorchScript inference.',
+    modules: [
+      {
+        title: 'Level 1: Neural Computation & PyTorch Internals',
+        desc: 'Write clean custom `Dataset`, `DataLoader`, and gradient training loops.',
+        objectives: ['Debug tensor shape/device bugs fluently', 'Apply normalisation, initialisation, and LR schedulers'],
+        depth: 'Independent PyTorch fluency.',
+        assignment: 'Build a Multi-Layer Classifier with LR Scheduling',
+        assignmentInstructions: 'Implement cosine annealing, gradient clipping, checkpointing, and learning curve tracking.',
+        topics: [
+          {
+            title: 'Backpropagation, Initialisation, BatchNorm & LayerNorm',
+            summary: 'Keep deep activations healthy during gradient flow.',
+            subtopics: ['He/Xavier initialisation', 'BatchNorm vs LayerNorm', 'Gradient clipping & Cosine LR schedules'],
+            depth: 'Deep Learning Fluency.',
+            example: 'Compare convergence with and without BatchNorm on a 6-layer network.',
+            exercise: 'Verify gradient norms remain bounded across epochs.',
+            miniProject: 'PyTorch Training Harness Template',
+            docTitle: 'PyTorch Neural Networks Tutorial',
+            docUrl: 'https://pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html',
+            youtube: [yt('Makemore / Backprop Internals', 'Andrej Karpathy', 'Andrej Karpathy Makemore BatchNorm')],
+          },
+        ],
+      },
+      {
+        title: 'Level 2: Vision, Transformers & Efficient Inference',
+        desc: 'Apply CNNs, Vision/Text Transformers, LoRA fine-tuning, and ONNX quantisation.',
+        objectives: ['Select parameter-efficient fine-tuning (LoRA) cleanly', 'Benchmark CPU vs GPU latency'],
+        depth: 'Applied Deep Learning.',
+        assignment: 'Export & Benchmark an Optimised Model',
+        assignmentInstructions: 'Export a trained model to ONNX and compare inference latency & accuracy pre/post quantisation.',
+        topics: [
+          {
+            title: 'Transformers, LoRA Fine-Tuning & Model Export (ONNX)',
+            summary: 'Adapt pretrained architectures cleanly and optimise deployment footprint.',
+            subtopics: ['Multi-Head Attention', 'PEFT / LoRA low-rank adaptation', 'ONNX Runtime & dynamic quantisation'],
+            depth: 'Production Readiness.',
+            example: 'Fine-tune a small encoder classifier cleanly and export to ONNX.',
+            exercise: 'Measure inference ms/sample before and after int8 dynamic quantisation.',
+            miniProject: 'Fast CPU-Ready ONNX Inference Service',
+            docTitle: 'PyTorch ONNX Export Guide',
+            docUrl: 'https://pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html',
+            youtube: [yt('LoRA & Efficient Fine-Tuning Explained', 'Hugging Face', 'LoRA Fine Tuning Hugging Face PyTorch')],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'data-science',
+    title: 'Data Science — Statistics, Experimentation, ML & Storytelling',
+    category: 'Data science',
+    description: 'Bridge statistical inference, A/B testing, predictive modelling, and executive decision communication.',
+    prerequisites: ['Basic Python and spreadsheet literacy'],
+    estimatedHours: 95,
+    miniProjects: ['A/B Experiment Significance Report', 'Customer Lifetime Value Model', 'Interactive Narrative Analysis'],
+    finalTitle: 'End-to-End Data Science Decision & Predictive Study',
+    finalDesc: 'Formulate hypotheses on a real dataset, test statistically, build predictive models, quantify business impact, and document limitations.',
+    modules: [
+      {
+        title: 'Level 1: Inferential Statistics & Experimentation (A/B Testing)',
+        desc: 'Design trustworthy experiments avoiding peeking and multiple-testing traps.',
+        objectives: ['Compute sample sizes & statistical power before launching tests', 'Interpret confidence intervals cleanly'],
+        depth: 'Scientific rigour.',
+        assignment: 'Design & Analyse a Simulated Conversion Experiment',
+        assignmentInstructions: 'Calculate MDE/sample size, run two-proportion z-test & Mann-Whitney check, and write a go/no-go decision memo.',
+        topics: [
+          {
+            title: 'Sampling, Hypothesis Testing, Confidence Intervals & Power',
+            summary: 'Separate genuine signal from random noise accurately.',
+            subtopics: ['Central Limit Theorem', 'p-values & confidence intervals', 'Type I/II errors & statistical power', 'Bonferroni / Benjamini-Hochberg adjustments'],
+            depth: 'Practical Mastery.',
+            example: 'Show why stopping an A/B test early inflates false positives above 20%.',
+            exercise: 'Run a 1,000-iteration A/A simulation demonstrating uniform p-values.',
+            miniProject: 'Experiment Power & Sample Size Calculator',
+            docTitle: 'SciPy Stats Reference',
+            docUrl: 'https://docs.scipy.org/doc/scipy/reference/stats.html',
+            youtube: [yt('Statistics & Hypothesis Testing', 'StatQuest', 'StatQuest Hypothesis Testing p-values')],
+          },
+        ],
+      },
+      {
+        title: 'Level 2: Applied Predictive Modelling & Business Impact',
+        desc: 'Connect model scores to expected cost/benefit and clear visual storytelling.',
+        objectives: ['Quantify expected gain matrix rather than chasing raw accuracy', 'Communicate uncertainty honestly'],
+        depth: 'Decision-oriented Data Science.',
+        assignment: 'Build a Cost-Aware Retention Analysis',
+        assignmentInstructions: 'Combine churn predictions with intervention cost assumptions to recommend target segment cutoffs.',
+        topics: [
+          {
+            title: 'Regression, Churn Forecasting & Decision Framing',
+            summary: 'Translate predictions into actionable metrics and cohort recommendations.',
+            subtopics: ['Feature importance & partial dependence', 'Expected value thresholding', 'Cohorts & retention curves'],
+            depth: 'Applied Fluency.',
+            example: 'Rank top 20% highest-value at-risk users using calibrated churn probabilities.',
+            exercise: 'Write a 1-page non-technical stakeholder brief explaining caveats cleanly.',
+            miniProject: 'Cohort Retention & Predictive Impact Study',
+            docTitle: 'Scikit-Learn User Guide',
+            docUrl: 'https://scikit-learn.org/stable/user_guide.html',
+            youtube: [yt('Data Science Project Walkthrough', 'Ken Jee', 'Data Science End to End Project Python')],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'sql-and-databases',
+    title: 'SQL & Databases — Schema Architecture, Query Tuning & Analytics',
+    category: 'SQL and databases',
+    description: 'Master database normalisation, complex joins, CTEs, window functions, indexing, query execution plans, and PostgreSQL transactions.',
+    prerequisites: ['None — starts from foundational tables and SELECT queries'],
+    estimatedHours: 55,
+    miniProjects: ['University & Course Schema', 'Financial Ledger Transaction Queries', 'EXPLAIN ANALYZE Tuning Lab'],
+    finalTitle: 'Normalised Multi-Role Database Schema & Analytical Query Suite',
+    finalDesc: 'Design a 10+ table relational database with constraints, migrations, window-function analytics, and verified index performance benchmarks.',
+    modules: [
+      {
+        title: 'Level 1: Relational Modelling & Core SQL',
+        desc: 'Write accurate SELECT, JOIN, GROUP BY, and HAVING queries without row duplication.',
+        objectives: ['Normalise entities cleanly (1NF–3NF)', 'Avoid fan-out double counting across joins'],
+        depth: 'Zero accidental Cartesian products.',
+        assignment: 'Model & Query an E-Commerce Schema',
+        assignmentInstructions: 'Create tables with constraints, seed rows, and write 8 verified queries using LEFT JOIN, GROUP BY, and HAVING.',
+        topics: [
+          {
+            title: 'Joins, Aggregations & Database Normalisation',
+            summary: 'Combine tables cleanly and prevent insertion/update anomalies.',
+            subtopics: ['INNER vs LEFT/FULL joins', 'Primary/Foreign keys & CHECK constraints', '1NF, 2NF, 3NF normalisation'],
+            depth: 'Practical Mastery.',
+            example: 'Find customers who placed zero orders in the last 90 days using LEFT JOIN.',
+            exercise: 'Catch and fix a double-counted revenue total caused by joining 1:N order items prematurely.',
+            miniProject: 'Normalised Library & Borrowing DB',
+            docTitle: 'PostgreSQL Tutorial — Joins & Aggregates',
+            docUrl: 'https://www.postgresql.org/docs/current/tutorial-join.html',
+            youtube: [yt('SQL Full Database Course', 'freeCodeCamp', 'freeCodeCamp SQL Full Course PostgreSQL')],
+          },
+        ],
+      },
+      {
+        title: 'Level 2: CTEs, Window Functions & Query Performance',
+        desc: 'Write clean analytical pipelines and read EXPLAIN query plans.',
+        objectives: ['Use ROW_NUMBER, RANK, LAG/LEAD cleanly', 'Pick composite & partial indexes based on workload'],
+        depth: 'Senior analytical SQL.',
+        assignment: 'Analytics & Indexing Optimisation Lab',
+        assignmentInstructions: 'Write 5 window-function reports (retention, running revenue, top-N per category) and optimise a slow query using indexes.',
+        topics: [
+          {
+            title: 'Window Functions, CTEs, Indexes & Transactions',
+            summary: 'Compute rankings and running totals alongside ACID safety.',
+            subtopics: ['WITH CTE readability', 'PARTITION BY & framing clauses', 'B-tree & GIN indexes', 'EXPLAIN ANALYZE & transactions'],
+            depth: 'Production Standard.',
+            example: 'Rank top 3 courses per category by monthly completions using `DENSE_RANK()`.',
+            exercise: 'Compute 7-day rolling active study minutes using `ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`.',
+            miniProject: 'Cohort Analytics SQL Reporting Pack',
+            docTitle: 'PostgreSQL Window Functions',
+            docUrl: 'https://www.postgresql.org/docs/current/tutorial-window.html',
+            youtube: [yt('SQL Window Functions & CTEs Masterclass', 'Alex The Analyst', 'SQL Window Functions CTEs Tutorial')],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'cloud-computing',
+    title: 'Cloud & DevOps — Linux, Docker, CI/CD & Cloud Architecture',
+    category: 'Cloud computing',
+    description: 'Learn Linux CLI & networking, containerisation with Docker, CI/CD pipelines, IAM least privilege, observability, and cloud deployment.',
+    prerequisites: ['Basic programming or web app familiarity'],
+    estimatedHours: 75,
+    miniProjects: ['Multi-Stage Docker App', 'GitHub Actions CI/CD Workflow', 'HTTPS Reverse Proxy & Healthcheck Setup'],
+    finalTitle: 'Automated CI/CD Container Deployment & Runbook',
+    finalDesc: 'Containerise a full-stack app with multi-stage Docker builds, automated lint/test CI workflows, secret management, health checks, and monitoring alerts.',
+    modules: [
+      {
+        title: 'Level 1: Linux, Networking & Containers (Docker)',
+        desc: 'Operate comfortably in Unix shells, ports/DNS, and reproducible Docker containers.',
+        objectives: ['Diagnose port bindings, DNS, and process logs', 'Author minimal multi-stage Dockerfiles'],
+        depth: 'Zero blind copy-pasting of root containers.',
+        assignment: 'Containerise a Multi-Service App',
+        assignmentInstructions: 'Create a Docker Compose setup linking an app service + Postgres database with healthchecks and non-root user.',
+        topics: [
+          {
+            title: 'Linux Shell, TCP/HTTP Networking & DNS',
+            summary: 'Understand ports, TLS, SSH, systemd/processes, and troubleshooting tools.',
+            subtopics: ['Permissions (chmod/chown) & processes', 'DNS records, TLS termination & ports', 'curl, ss/netstat & log tailing'],
+            depth: 'Practical Mastery.',
+            example: 'Debug why an app listening on `127.0.0.1:3000` inside a container is unreachable outside.',
+            exercise: 'Write a shell diagnostic checklist probing DNS, HTTP status, and headers cleanly.',
+            miniProject: 'Service Health Probe & Log Summary Script',
+            docTitle: 'The Linux Command Line Basics',
+            docUrl: 'https://ubuntu.com/tutorials/command-line-for-beginners',
+            youtube: [yt('Linux & Networking Essentials', 'NetworkChuck / Nana', 'TechWorld with Nana Linux Tutorial')],
+          },
+          {
+            title: 'Docker Containers, Multi-Stage Builds & Compose',
+            summary: 'Build lean, reproducible containers cleanly.',
+            subtopics: ['Layers & build cache ordering', 'Multi-stage slim images', 'Volumes, networks & Docker Compose'],
+            depth: 'Production Standard.',
+            example: 'Shrink an 800 MB Node/Python image down under 180 MB with multi-stage builds.',
+            exercise: 'Run containerised app + PostgreSQL locally with persistent volumes.',
+            miniProject: 'Dockerised Full-Stack Starter Stack',
+            docTitle: 'Docker Official Get Started',
+            docUrl: 'https://docs.docker.com/get-started/',
+            youtube: [yt('Docker Tutorial for Beginners', 'TechWorld with Nana', 'TechWorld with Nana Docker Tutorial')],
+          },
+        ],
+      },
+      {
+        title: 'Level 2: CI/CD, Cloud Security (IAM) & Observability',
+        desc: 'Automate build/test/deploy pipelines and monitor latency, errors, and costs.',
+        objectives: ['Enforce least-privilege IAM roles and encrypted secrets', 'Automate tests before every deployment'],
+        depth: 'Safe automated shipping.',
+        assignment: 'Build a GitHub Actions CI + Preview Pipeline',
+        assignmentInstructions: 'Configure lint, typecheck, test gates, secret scanning, and structured error/latency logging.',
+        topics: [
+          {
+            title: 'GitHub Actions CI/CD, Cloud IAM & Monitoring',
+            summary: 'Ship reliably with automated gates, least-privilege IAM, and backups.',
+            subtopics: ['GitHub Actions workflows & caching', 'IAM least privilege & secret rotation', 'Metrics, structured logs & uptime alerts'],
+            depth: 'Production Standard.',
+            example: 'Block PR merges automatically unless lint, types, and unit tests pass.',
+            exercise: 'Audit IAM permissions on a sample bucket policy and remove wildcard `*`.',
+            miniProject: 'CI/CD Pipeline with Automated Quality Gates',
+            docTitle: 'GitHub Actions Documentation',
+            docUrl: 'https://docs.github.com/en/actions',
+            youtube: [yt('CI/CD & DevOps Complete Roadmap', 'TechWorld with Nana', 'GitHub Actions CI CD Tutorial Nana')],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'cybersecurity',
+    title: 'Cybersecurity — Defensive Security, OWASP & Secure Architecture',
+    category: 'Cybersecurity',
+    description:
+      'Learn networking fundamentals, threat modelling, OWASP Top 10 defences, authentication/authorisation hardening, and authorised security auditing.',
+    prerequisites: ['Basic web & operating system familiarity'],
+    estimatedHours: 80,
+    miniProjects: ['OWASP Vulnerability Audit Checklist', 'Auth & RBAC Security Test Suite', 'Threat Model Document (STRIDE)'],
+    finalTitle: 'Authorised Web Application Security Audit & Remediation Report',
+    finalDesc:
+      'Perform threat modelling, code & configuration review on your own sample app, document findings with severity/reproduction/fix, and verify remediations with tests.',
+    modules: [
+      {
+        title: 'Level 1: Networking, Cryptography & Threat Modelling',
+        desc: 'Understand how traffic flows, how TLS/hashing protect secrets, and how defenders map risk.',
+        objectives: ['Distinguish encryption, hashing (Argon2/bcrypt), and encoding', 'Build a STRIDE threat model'],
+        depth: 'Ethical defence-first foundations.',
+        assignment: 'Threat Model an E-Learning Web Platform',
+        assignmentInstructions: 'Map trust boundaries, assets, and STRIDE threats across auth, file uploads, and role boundaries.',
+        topics: [
+          {
+            title: 'TCP/IP, TLS, Hashing & Threat Modelling (STRIDE)',
+            summary: 'Understand transport security, password storage, and systematic risk analysis.',
+            subtopics: ['TLS handshake & certificates', 'Password hashing vs symmetric encryption', 'STRIDE threat categories & trust boundaries'],
+            depth: 'Practical Mastery.',
+            example: 'Spot why SHA-256 without salt/slowness is unsafe for user passwords compared to Argon2id.',
+            exercise: 'Draw trust boundaries for an API handling uploaded PDFs and admin endpoints.',
+            miniProject: 'Application Threat Model Brief',
+            docTitle: 'OWASP Threat Modeling Cheat Sheet',
+            docUrl: 'https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html',
+            youtube: [yt('Cybersecurity & Networking Basics', 'freeCodeCamp', 'freeCodeCamp Ethical Hacking Cybersecurity Fundamentals')],
+          },
+        ],
+      },
+      {
+        title: 'Level 2: OWASP Top 10, Access Control & Secure Coding',
+        desc: 'Prevent Broken Access Control (IDOR), Injection, XSS, CSRF, SSRF, and insecure uploads.',
+        objectives: ['Audit endpoints for IDOR and missing server-side role checks', 'Validate uploaded files by magic bytes'],
+        depth: 'Hands-on remediation craft.',
+        assignment: 'Harden a Sample Vulnerable API',
+        assignmentInstructions: 'Identify and patch IDOR, SSRF, unsafe file upload, and missing rate-limit issues with regression tests.',
+        topics: [
+          {
+            title: 'Broken Access Control, Injection, XSS & SSRF Defences',
+            summary: 'Master server-side permission checks, parameterised queries, and safe URL fetching.',
+            subtopics: ['IDOR & Broken Function Level Auth', 'SQLi / XSS / CSRF mitigations', 'SSRF URL allowlisting & private IP blocking', 'File magic-byte & size enforcement'],
+            depth: 'Production Standard.',
+            example: 'Verify every `/api/projects/[id]` handler filters by `user_id` AND enforces RLS.',
+            exercise: 'Audit a URL previewer for `http://169.254.169.254` SSRF risk and write a host validator.',
+            miniProject: 'Hardened File Upload & SSRF Guard Utility',
+            docTitle: 'OWASP Top 10 Official Guide',
+            docUrl: 'https://owasp.org/www-project-top-ten/',
+            youtube: [yt('OWASP Top 10 Vulnerabilities Explained', 'NetworkChuck / John Hammond', 'OWASP Top 10 Explained Developers')],
+          },
+        ],
+      },
+    ],
+  },
+];
+
+// Additional domain curricula so ALL remaining categories have real, non-generic modules & topics
+export const COMPACT_CURATED_MODULES: Record<string, { hours: number; modules: ModuleBlueprint[]; miniProjects: string[]; finalTitle: string; finalDesc: string }> = {
+  'java-programming': {
+    hours: 70,
+    miniProjects: ['OOP Bank & Account Manager', 'Multithreaded Task Queue CLI'],
+    finalTitle: 'Spring Boot REST Service with Unit Tests',
+    finalDesc: 'Build a clean layered Java + Spring Boot API backed by PostgreSQL with JUnit 5 tests.',
+    modules: [
+      {
+        title: 'Module 1: Core Java, OOP & Collections Framework',
+        desc: 'Master strong static typing, interfaces, generics, streams, and collections.',
+        objectives: ['Design clean classes with interfaces and immutability', 'Use List, Set, Map, and Streams effectively'],
+        depth: 'Solid OOP & type fluency.',
+        assignment: 'Build an Inventory CLI with Collections & File Persistence',
+        assignmentInstructions: 'Use HashMap, generics, custom checked/unchecked exceptions, and JUnit tests.',
+        topics: [
+          {
+            title: 'Java Types, OOP, Interfaces & Exception Hierarchy',
+            summary: 'Understand JVM types, encapsulation, polymorphism, and clean error contracts.',
+            subtopics: ['Classes, Records & Interfaces', 'Inheritance vs Composition', 'Checked vs Unchecked Exceptions'],
+            depth: 'Practical Mastery.',
+            example: 'Model a PaymentProcessor interface with multiple strategy implementations.',
+            exercise: 'Write JUnit 5 unit tests covering edge validation errors.',
+            miniProject: 'Library Book Checkout OOP System',
+            docTitle: 'Dev.java Official Tutorials',
+            docUrl: 'https://dev.java/learn/',
+            youtube: [yt('Java Programming Full Course', 'Amigoscode / freeCodeCamp', 'freeCodeCamp Java Full Course')],
+          },
+          {
+            title: 'Generics, Collections & Java Streams API',
+            summary: 'Transform and group datasets cleanly with functional streams and Optionals.',
+            subtopics: ['ArrayList, HashMap, TreeSet complexity', 'Generics & bounded wildcards', 'Stream filter/map/collect & Optional'],
+            depth: 'Applied Fluency.',
+            example: 'Group employee records by department and compute average tenure with `Collectors.groupingBy`.',
+            exercise: 'Eliminate null pointer checks using `Optional` safely.',
+            miniProject: 'CSV Log Analyser using Streams',
+            docTitle: 'Java Collections Framework Guide',
+            docUrl: 'https://dev.java/learn/api/collections-framework/',
+            youtube: [yt('Java Streams & Collections', 'Amigoscode', 'Amigoscode Java Streams Tutorial')],
+          },
+        ],
+      },
+    ],
+  },
+  'c-programming': {
+    hours: 55,
+    miniProjects: ['Dynamic Array in C', 'CLI File Word Counter & Hex Dumper'],
+    finalTitle: 'Memory-Safe C Systems Utility with Valgrind Clean Check',
+    finalDesc: 'Write modular C headers/sources implementing custom data structures tested under AddressSanitizer/Valgrind with zero leaks.',
+    modules: [
+      {
+        title: 'Module 1: Pointers, Memory Management & Structs',
+        desc: 'Master stack vs heap memory, pointers, strings, and modular `.h`/`.c` organisation.',
+        objectives: ['Explain pointer arithmetic & array decay clearly', 'Free every allocated heap block safely'],
+        depth: 'Zero buffer overflows or leaks under `-Wall -Wextra -fsanitize=address`.',
+        assignment: 'Implement a Resizable Vector Library in C',
+        assignmentInstructions: 'Write push/pop/get/free APIs compiled cleanly with `-Wall -Wextra -Werror`.',
+        topics: [
+          {
+            title: 'Pointers, Arrays, Strings & Stack vs Heap',
+            summary: 'Understand memory addresses, `malloc`/`realloc`/`free`, and null-terminated safety.',
+            subtopics: ['Address-of & dereference operators', 'Buffer safety (`snprintf`, `fgets`)', 'malloc, calloc, realloc, free lifecycle'],
+            depth: 'Systems Fluency.',
+            example: 'Implement `safe_concat` tracking capacity explicitly to avoid buffer overflow.',
+            exercise: 'Run your program under `-fsanitize=address` and resolve all warnings.',
+            miniProject: 'Custom Dynamic String Buffer in C',
+            docTitle: 'cppreference C Reference',
+            docUrl: 'https://en.cppreference.com/w/c',
+            youtube: [yt('C Programming & Pointers Full Course', 'freeCodeCamp / Portfolio Courses', 'freeCodeCamp C Programming Pointers')],
+          },
+          {
+            title: 'Structs, Linked Lists & Modular Compilation',
+            summary: 'Separate declarations in headers and link multi-file builds with Make/CMake.',
+            subtopics: ['Typedef structs & function pointers', 'Singly linked list operations', 'Header guards & Makefiles'],
+            depth: 'Practical Mastery.',
+            example: 'Build a linked-list LRU-style history cache with clean destructor cleanup.',
+            exercise: 'Compile multi-file C modules using a strict Makefile.',
+            miniProject: 'Mini CLI Contact Book with Binary File Save',
+            docTitle: 'GNU Make Manual Intro',
+            docUrl: 'https://www.gnu.org/software/make/manual/',
+            youtube: [yt('Structs & Linked Lists in C', 'Jacob Sorber', 'Jacob Sorber C Linked Lists Pointers')],
+          },
+        ],
+      },
+    ],
+  },
+  'cplusplus-programming': {
+    hours: 65,
+    miniProjects: ['Smart Pointer Resource Wrapper', 'Graph Shortest-Path Explorer'],
+    finalTitle: 'Modern C++20 Engine / Algorithmic CLI with GoogleTest',
+    finalDesc: 'Deliver a modern RAII C++ project using STL containers, smart pointers, move semantics, and unit tests.',
+    modules: [
+      {
+        title: 'Module 1: Modern C++ (RAII, Smart Pointers & STL)',
+        desc: 'Write safe, high-performance modern C++ without manual `new`/`delete`.',
+        objectives: ['Use `std::unique_ptr`, `std::vector`, and references cleanly', 'Choose optimal STL containers and algorithms'],
+        depth: 'Modern C++17/20 idioms.',
+        assignment: 'Build an STL Algorithmic Task Scheduler',
+        assignmentInstructions: 'Use `std::priority_queue`, lambdas, RAII file handles, and automated tests.',
+        topics: [
+          {
+            title: 'RAII, References, Smart Pointers & Move Semantics',
+            summary: 'Manage resource lifetimes deterministically with zero leaks.',
+            subtopics: ['const references vs value passing', 'std::unique_ptr & std::shared_ptr', 'Rule of Zero & Move semantics'],
+            depth: 'Modern C++ Mastery.',
+            example: 'Wrap a file/socket resource cleanly following Rule of Zero.',
+            exercise: 'Avoid unnecessary large `std::vector` copies with `const&` and move.',
+            miniProject: 'RAII Scoped Timer & Logger Utility',
+            docTitle: 'LearnCpp Official Guide',
+            docUrl: 'https://www.learncpp.com/',
+            youtube: [yt('Modern C++ Best Practices', 'The Cherno / CppCon', 'The Cherno C++ Smart Pointers RAII')],
+          },
+          {
+            title: 'STL Containers, Iterators & Algorithms',
+            summary: 'Use `std::vector`, `unordered_map`, `std::sort`, `ranges`, and Big-O awareness.',
+            subtopics: ['vector vs deque vs map/unordered_map', 'Standard algorithms (`sort`, `lower_bound`)', 'Custom comparators & lambdas'],
+            depth: 'Competitive & Systems Fluency.',
+            example: 'Solve top-K frequency ranking using `unordered_map` and `priority_queue`.',
+            exercise: 'Benchmark `std::vector` with vs without `.reserve()`.',
+            miniProject: 'Fast Text Autocomplete Trie/Prefix Search',
+            docTitle: 'cppreference C++ STL Containers',
+            docUrl: 'https://en.cppreference.com/w/cpp/container',
+            youtube: [yt('C++ STL Complete Guide', 'The Cherno / freeCodeCamp', 'C++ STL Complete Tutorial')],
+          },
+        ],
+      },
+    ],
+  },
+  'software-testing': {
+    hours: 55,
+    miniProjects: ['API Test Plan & Bug Report Pack', 'Playwright E2E Regression Suite'],
+    finalTitle: 'Automated E2E + API Quality Assurance Suite',
+    finalDesc: 'Author a complete test strategy, manual exploratory bug reports, and an automated Playwright + API test suite integrated into CI.',
+    modules: [
+      {
+        title: 'Module 1: Test Design, Bug Reporting & API/E2E Automation',
+        desc: 'Design boundary-value test cases and automate resilient UI & API checks.',
+        objectives: ['Write reproducible bug reports with logs & steps', 'Avoid flaky CSS selectors in Playwright'],
+        depth: 'Reliable release confidence.',
+        assignment: 'Build a Complete QA Plan & Playwright Suite',
+        assignmentInstructions: 'Write 15 structured test cases and automate core auth/search/form journeys with accessible locators.',
+        topics: [
+          {
+            title: 'Test Plans, Equivalence Partitioning & Clear Bug Reports',
+            summary: 'Spot boundary bugs, state transitions, and write actionable issue tickets.',
+            subtopics: ['Functional, regression & smoke testing', 'Boundary value & edge case matrices', 'Reproducible bug report anatomy'],
+            depth: 'QA Mastery.',
+            example: 'Design boundary tests around a 16+ DOB validator and 12-char password policy.',
+            exercise: 'Write a 5-section bug report for a simulated checkout failure.',
+            miniProject: 'Structured Web App QA Test Matrix',
+            docTitle: 'Ministry of Testing / Playwright Intro',
+            docUrl: 'https://playwright.dev/docs/intro',
+            youtube: [yt('Software Testing & QA Fundamentals', 'freeCodeCamp', 'Software Testing Tutorial QA Course')],
+          },
+          {
+            title: 'Automated Browser & API Testing (Playwright)',
+            summary: 'Use role/label locators, network mocks, and deterministic assertions.',
+            subtopics: ['getByRole / getByLabel resilient selectors', 'Auto-waiting & zero arbitrary sleeps', 'API request testing & CI execution'],
+            depth: 'Production Automation.',
+            example: 'Write a Playwright test verifying role-based redirects cleanly.',
+            exercise: 'Verify mobile & desktop responsive forms in headless Chromium.',
+            miniProject: 'Cross-Viewport E2E Test Suite',
+            docTitle: 'Playwright Best Practices',
+            docUrl: 'https://playwright.dev/docs/best-practices',
+            youtube: [yt('Playwright Complete Automation Course', 'Debbie O Brien / freeCodeCamp', 'Playwright Testing Full Tutorial')],
+          },
+        ],
+      },
+    ],
+  },
+  'digital-marketing': {
+    hours: 50,
+    miniProjects: ['Technical SEO Audit Report', 'Landing Page Conversion Funnel Brief'],
+    finalTitle: 'Full-Funnel SEO, Content & Analytics Growth Strategy',
+    finalDesc: 'Conduct keyword/technical SEO research, design landing page messaging, map tracking events, and propose an actionable 90-day growth plan.',
+    modules: [
+      {
+        title: 'Module 1: Technical SEO, Content Strategy & Analytics',
+        desc: 'Understand search intent, on-page structure, Core Web Vitals, and conversion tracking.',
+        objectives: ['Run technical crawl/meta/structured-data audits', 'Measure funnel drop-off cleanly without vanity metrics'],
+        depth: 'Evidence-backed growth decisions.',
+        assignment: 'Audit & Optimise a Service Website SEO Strategy',
+        assignmentInstructions: 'Produce a keyword intent map, metadata rewrite, schema JSON-LD snippet, and funnel KPI tracker.',
+        topics: [
+          {
+            title: 'Keyword Intent, On-Page SEO & Structured Data',
+            summary: 'Align headings, internal links, and JSON-LD metadata with real user search intent.',
+            subtopics: ['Informational vs commercial search intent', 'Meta tags, canonicals & sitemaps', 'JSON-LD structured data & CWV speed'],
+            depth: 'Practical Mastery.',
+            example: 'Map 15 long-tail keywords cleanly to dedicated service landing pages without cannibalisation.',
+            exercise: 'Audit a page’s H1–H3 outline and Core Web Vitals bottlenecks.',
+            miniProject: 'Complete Technical SEO Audit Pack',
+            docTitle: 'Google Search Central SEO Starter Guide',
+            docUrl: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',
+            youtube: [yt('SEO & Digital Marketing Complete Course', 'Ahrefs / HubSpot', 'Ahrefs SEO Course Beginners')],
+          },
+          {
+            title: 'Conversion Funnels, Email Flows & Attribution Analytics',
+            summary: 'Design ethical landing pages, UTM tracking, and cohort ROI measurement.',
+            subtopics: ['UTM conventions & event schemas', 'Landing page clarity & trust signals', 'CTR vs CAC vs Retention metrics'],
+            depth: 'Applied Fluency.',
+            example: 'Fix broken attribution caused by inconsistent UTM naming.',
+            exercise: 'Write a 3-email onboarding sequence improving Day-7 activation.',
+            miniProject: 'Campaign Funnel & KPI Dashboard Blueprint',
+            docTitle: 'Google Analytics Documentation',
+            docUrl: 'https://support.google.com/analytics/',
+            youtube: [yt('Digital Marketing Analytics & Funnels', 'Simplilearn / Google', 'Digital Marketing Analytics Tutorial')],
+          },
+        ],
+      },
+    ],
+  },
+  'graphic-design': {
+    hours: 50,
+    miniProjects: ['Brand Colour & Typography System', '3-Format Social Campaign Kit'],
+    finalTitle: 'Cohesive Visual Identity Guidelines & Marketing Asset Suite',
+    finalDesc: 'Create a complete brand identity (logo variations, grid rules, colour/contrast tokens, typography scale) plus social/print campaign deliverables.',
+    modules: [
+      {
+        title: 'Module 1: Typography, Colour Hierarchy & Brand Layouts',
+        desc: 'Master visual balance, grid alignment, colour psychology, and accessible contrast.',
+        objectives: ['Establish clear focal points with scale, weight, and whitespace', 'Export crisp print and digital assets accurately'],
+        depth: 'Cohesive craft over decorative clutter.',
+        assignment: 'Design a Multi-Format Event Creative Kit',
+        assignmentInstructions: 'Create matching poster, Instagram carousel, and YouTube thumbnail assets adhering strictly to a shared brand grid.',
+        topics: [
+          {
+            title: 'Typography Systems, Visual Hierarchy & Grids',
+            summary: 'Pair readable typefaces and structure balanced 8px/12-column grids.',
+            subtopics: ['Type scale & line-height discipline', 'Golden rules of alignment & proximity', 'Print vs RGB/Web export specs'],
+            depth: 'Design Fluency.',
+            example: 'Redesign a cramped flyer into a crisp 3-level scannable poster.',
+            exercise: 'Create 3 hierarchy variants for the same copy using only scale & weight.',
+            miniProject: 'Editorial Poster & Carousel Grid Kit',
+            docTitle: 'Google Fonts Knowledge Typography',
+            docUrl: 'https://fonts.google.com/knowledge',
+            youtube: [yt('Graphic Design Fundamentals & Layout', 'Satori Graphics / Flux', 'Graphic Design Fundamentals Typography Layout')],
+          },
+        ],
+      },
+    ],
+  },
+  'video-editing': {
+    hours: 50,
+    miniProjects: ['30s Retention Hook Reel', 'Cleaned Podcast Dialogue Cut'],
+    finalTitle: 'Story-Driven Edited Video Package (Long + Short-Form Export)',
+    finalDesc: 'Assemble pacing-driven footage with clean audio levelling, colour grading, legible motion captions, and platform-spec exports.',
+    modules: [
+      {
+        title: 'Module 1: Pacing, Audio Cleanup, Colour & Captions',
+        desc: 'Edit for narrative clarity and viewer retention across short-form and long-form formats.',
+        objectives: ['Balance dialogue/music levels (-14 LUFS)', 'Build clean J/L cuts and readable captions'],
+        depth: 'Polished broadcast-ready exports.',
+        assignment: 'Edit & Grade a 90-Second Explainer Cut',
+        assignmentInstructions: 'Combine A-roll, B-roll, clean vocal EQ/compression, colour match, and timed captions.',
+        topics: [
+          {
+            title: 'Story Pacing, J/L Cuts, Audio Mixing & Colour Correction',
+            summary: 'Eliminate dead air, smooth visual transitions, and balance sound cleanly.',
+            subtopics: ['J-cuts and L-cuts for natural flow', 'Dialogue normalisation & noise reduction', 'Scopes-based exposure & white balance', 'Subtitle legibility & safe zones'],
+            depth: 'Practical Mastery.',
+            example: 'Turn a raw talking-head clip into an engaging 30s Reel using J-cuts and B-roll.',
+            exercise: 'Match exposure and skin tones across two different lighting setups using scopes.',
+            miniProject: '30-Second Skill Showcase Video Export',
+            docTitle: 'DaVinci Resolve Training Guides',
+            docUrl: 'https://www.blackmagicdesign.com/products/davinciresolve/training',
+            youtube: [yt('Video Editing & Colour Grading Course', 'Casey Faris / Justin Odisho', 'DaVinci Resolve Beginner Editing Tutorial')],
+          },
+        ],
+      },
+    ],
+  },
+  'content-creation': {
+    hours: 45,
+    miniProjects: ['14-Day Multi-Platform Content Calendar', 'High-Retention Script & Hook Breakdown'],
+    finalTitle: 'Cohesive Educational Creator Series & Distribution Playbook',
+    finalDesc: 'Research an audience niche, script and structure a 4-part educational series, craft packaging/hooks, and measure engagement retention.',
+    modules: [
+      {
+        title: 'Module 1: Audience Research, Storytelling & Packaging',
+        desc: 'Create content people actually finish watching and bookmark.',
+        objectives: ['Craft honest, curiosity-driven hooks without clickbait', 'Repurpose deep pillars cleanly across formats'],
+        depth: 'Consistent repeatable storytelling system.',
+        assignment: 'Plan & Script a 3-Part Educational Series',
+        assignmentInstructions: 'Write full hooks, visual beats, CTA, and carousel summaries backed by audience pain points.',
+        topics: [
+          {
+            title: 'Narrative Arcs, Hook Design & Multi-Format Repurposing',
+            summary: 'Structure Problem -> Insight -> Example -> Takeaway cleanly.',
+            subtopics: ['First-3-second hook patterns', 'Visual storytelling & pacing', 'One research pillar -> article, reel, and thread'],
+            depth: 'Creator Fluency.',
+            example: 'Rewrite a vague topic idea into 3 specific, value-first hooks.',
+            exercise: 'Analyse retention drop-off curves on 3 educational creators and list structural fixes.',
+            miniProject: '30-Day Skill Creator Calendar',
+            docTitle: 'YouTube Creator Academy Resources',
+            docUrl: 'https://www.youtube.com/creators/',
+            youtube: [yt('Storytelling & Educational Content Strategy', 'Ali Abdaal / Paddy Galloway', 'Educational Content Creation Storytelling Hooks')],
+          },
+        ],
+      },
+    ],
+  },
+  'technical-writing': {
+    hours: 45,
+    miniProjects: ['Diataxis Documentation Audit', 'Complete REST API Endpoint Reference'],
+    finalTitle: 'Developer Documentation Portal & Runbook Package',
+    finalDesc: 'Produce Tutorials, How-To Guides, API References, and Architecture Explanation docs using Docs-as-Code conventions.',
+    modules: [
+      {
+        title: 'Module 1: Diataxis Framework, API Docs & Docs-as-Code',
+        desc: 'Write crystal-clear documentation developers can follow on the first try.',
+        objectives: ['Separate Tutorials, How-Tos, Explanations, and References', 'Document request/response contracts & error codes accurately'],
+        depth: 'Zero ambiguity, active voice, tested code snippets.',
+        assignment: 'Document a Working API & Quickstart Guide',
+        assignmentInstructions: 'Author a verified README quickstart, OpenAPI-style endpoint reference, and troubleshooting FAQ.',
+        topics: [
+          {
+            title: 'Diataxis, Clear Technical Prose & OpenAPI References',
+            summary: 'Structure developer docs cleanly with active verbs and runnable examples.',
+            subtopics: ['The 4 Diataxis doc quadrants', 'Eliminating passive ambiguity & jargon', 'OpenAPI / Swagger endpoint specs & curl examples', 'Markdown linting & docs review workflows'],
+            depth: 'Production Docs Standard.',
+            example: 'Split a tangled 2,000-word README into Quickstart, Conceptual Overview, and Reference.',
+            exercise: 'Test every shell command in an install guide in a clean folder and fix missing prerequisites.',
+            miniProject: 'OpenAPI Reference & Contributor Guide',
+            docTitle: 'Diataxis Documentation Framework & Google Style Guide',
+            docUrl: 'https://developers.google.com/tech-writing',
+            youtube: [yt('Technical Writing & API Docs Course', 'freeCodeCamp', 'freeCodeCamp Technical Writing API Documentation')],
+          },
+        ],
+      },
+    ],
+  },
+};
