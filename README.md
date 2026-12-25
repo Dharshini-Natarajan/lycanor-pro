@@ -37,7 +37,7 @@ LYCANOR is a unified full-stack skill-development, AI-assisted Study Studio, com
    - In Supabase Dashboard > Authentication > URL Configuration, add `<NEXT_PUBLIC_APP_URL>/auth/callback` to Redirect URLs (required for email confirmation, password reset, and optional Google OAuth under Authentication > Providers).
    - Register an account, verify email, and promote the user in Supabase SQL Editor:
      ```sql
-     update public.profiles set role = 'admin', account_status = 'active' where email = 'admin@yourdomain.com';
+     update public.profiles set role = 'admin', account_status = 'active' where email = 'dharanipvt01@gmail.com';
      ```
 
 5. **Run Development Server & Verification:**
